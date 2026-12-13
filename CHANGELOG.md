@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## [Sin publicar]
+## [0.1.0] - 2026-12-13
 
 ### Añadido
 
