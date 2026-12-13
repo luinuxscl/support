@@ -259,6 +259,9 @@ it('does not fail when target tables or columns do not exist', function () {
     Schema::dropIfExists('knowledge_documents');
     Schema::dropIfExists('help_entries');
     Schema::dropIfExists('notifications');
+    Schema::dropIfExists('support_status_changes');
+    Schema::dropIfExists('support_attachments');
+    Schema::dropIfExists('support_messages');
     Schema::dropIfExists('support_tickets');
 
     runLegacySupportMigration();
