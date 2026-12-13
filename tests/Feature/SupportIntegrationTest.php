@@ -27,6 +27,7 @@ it('registers the support contact channel', function () {
 
     expect($channel)->not->toBeNull()
         ->and($channel['source'])->toBe('support')
+        ->and($channel['icon'])->toBe('chat-bubble-left-ellipsis')
         ->and($channel['event'])->toBe('support-open')
         ->and($channel['component'])->toBe('support.panel')
         ->and($channel['requests_url'])->toBe(route('support.index', ['mine' => 1]));
@@ -95,4 +96,16 @@ it('calls AiGateway with application text_assistant from SupportAssistant', func
 
     expect($result['status'])->toBe('success')
         ->and($result['text'])->toBe("Title: Better title\nDescription: Better description.");
+});
+
+it('publishes the menu entry without adding its own group', function () {
+    $this->artisan('navigation:sync')->assertSuccessful();
+
+    $admin = User::factory()->create();
+    $admin->assignRole(Role::Admin);
+
+    $group = collect(app(MenuResolver::class)->resolve($admin))
+        ->first(fn (array $group): bool => collect($group['items'])->contains('href', route('support.index')));
+
+    expect($group['label'] ?? null)->toBeNull();
 });

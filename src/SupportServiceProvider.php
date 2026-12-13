@@ -135,7 +135,7 @@ class SupportServiceProvider extends ServiceProvider
     {
         $this->app->make(ContactRegistry::class)->register('support', [
             'label' => 'Contact support',
-            'icon' => 'lifebuoy',
+            'icon' => 'chat-bubble-left-ellipsis',
             'event' => 'support-open',
             'component' => 'support.panel',
             'requests_url' => fn (): string => route('support.index', ['mine' => 1]),
