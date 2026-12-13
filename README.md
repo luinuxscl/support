@@ -36,6 +36,13 @@ php artisan navigation:sync
 
 > `permissions:sync` concede el permiso `support.manage` al rol `admin`. `root` accede siempre mediante `Gate::before`.
 
+### Actualización desde soporte integrado en `lnx`
+
+Las aplicaciones que ya utilizaban el soporte incluido anteriormente en el kit `lnx` conservan sus tickets, mensajes, adjuntos, notificaciones y ediciones de ayuda hechas por `root` al ejecutar `php artisan migrate` seguido de `php artisan help:sync`:
+
+- La migración `2026_12_13_000000_migrate_legacy_support_data` actualiza `notifications.type` (`App\Notifications\SupportTicketUpdated` → `Luinuxscl\Support\Notifications\SupportTicketUpdated`), migra los slugs `lnx.feedback-support`, `lnx.faq.contact-support` y `lnx.faq.request-status` en `help_entries` (cambiando `source` a `support` y resolviendo posibles colisiones sin perder ediciones de `root`), `support_tickets.help_topic` y `knowledge_documents.help_slug`.
+- Después de migrar, ejecuta `php artisan permissions:sync`, `php artisan help:sync` y `php artisan navigation:sync` para registrar el permiso `support.manage` y enlazar las entradas de ayuda al grupo del paquete.
+
 ---
 
 ## Qué registra el paquete
