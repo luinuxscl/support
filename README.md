@@ -22,7 +22,7 @@ Licencia MIT.
 ```
 
 ```bash
-composer require luinuxscl/support
+composer require luinuxscl/support:^0.1
 ```
 
 2. Ejecuta las migraciones y sincroniza permisos, ayuda y navegación:
@@ -65,4 +65,4 @@ El paquete se prueba montado sobre un checkout del kit `lnx`:
 composer test
 ```
 
-`bin/test-host.sh` prepara el host en `~/.cache/lnx-support-host` (sobrescribible con `SUPPORT_HOST_DIR`) usando la referencia `LNX_REF` (`feat/remove-support-from-kit` por defecto) y ejecuta Pint, Larastan (nivel 7) y Pest.
+`bin/test-host.sh` prepara el host en `~/.cache/lnx-support-host` (sobrescribible con `SUPPORT_HOST_DIR`) usando la referencia `LNX_REF` (`develop` por defecto) y ejecuta Pint, Larastan (nivel 7) y Pest.

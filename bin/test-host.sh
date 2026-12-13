@@ -5,7 +5,7 @@ set -euo pipefail
 
 pkg=$(cd "$(dirname "$0")/.." && pwd)
 host=${SUPPORT_HOST_DIR:-$HOME/.cache/lnx-support-host}
-ref=${LNX_REF:-feat/remove-support-from-kit}
+ref=${LNX_REF:-develop}
 
 if [ ! -f "$host/.ready" ]; then
     rm -rf "$host"
